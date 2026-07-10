@@ -6,7 +6,8 @@ class EventBus:
 
     def __new__(cls):
         if cls._instance is None:
-            cls._instance = super(EventBus, __new__(cls))
+            # CORRECCIÓN: Usamos super().__new__(cls) correctamente
+            cls._instance = super().__new__(cls)
             cls._instance._listeners = {}
         return cls._instance
 
